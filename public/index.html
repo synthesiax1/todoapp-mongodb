@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>할일 앱</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="label">// today's tasks</p>
+      <h1>할일 <span>앱</span></h1>
+      <div class="stats">
+        <span>전체 <b id="total">0</b></span>
+        <span>완료 <b id="done-count">0</b></span>
+        <span>남은 <b id="remain">0</b></span>
+      </div>
+    </header>
+
+    <div class="input-area">
+      <input type="text" id="new-todo" placeholder="새 할일을 입력하세요…" autocomplete="off" />
+      <button class="add-btn" onclick="addTodo()" title="추가">+</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">전체</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">진행중</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">완료</button>
+    </div>
+
+    <div class="todo-list" id="todo-list"></div>
+
+    <div class="bottom-bar">
+      <button class="clear-btn" onclick="clearDone()">완료 항목 지우기</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
